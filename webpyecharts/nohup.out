@@ -1,0 +1,6 @@
+4918:C 19 Dec 2025 13:59:30.391 # oO0OoO0OoO0Oo Redis is starting oO0OoO0OoO0Oo
+4918:C 19 Dec 2025 13:59:30.391 # Redis version=7.0.15, bits=64, commit=00000000, modified=0, pid=4918, just started
+4918:C 19 Dec 2025 13:59:30.391 # Configuration loaded
+4918:M 19 Dec 2025 13:59:30.393 * monotonic clock: POSIX clock_gettime
+4918:M 19 Dec 2025 13:59:30.394 # Warning: Could not create server TCP listening socket *:6379: bind: Address already in use
+4918:M 19 Dec 2025 13:59:30.394 # Failed listening on port 6379 (TCP), aborting.

@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <script src="https://cdn.bootcss.com/jquery/3.0.0/jquery.min.js"></script>
+    <!-- 引入pyecharts的js文件 -->
+    <script type="text/javascript" src="https://assets.pyecharts.org/assets/echarts.min.js"></script>
+</head>
+<body>
+    <!-- 设置商品的实时动态折线图在页面上的显示区域大小 -->
+    <div id="bar" style="width:900px; height:400px;"></div>
+    <!-- 编写js代码，实现折线图在页面上的生成 -->
+    <script>
+        var chart = echarts.init(document.getElementById('bar'), 'white', { // 初始化pyecharts对象
+            renderer: 'canvas'
+        });
+
+        $(function() { // 设置页面导入时的执行函数
+            fetchData(chart); // 调用函数，向后端请求折线数据
+            setInterval(fetchData, 2000); // 每2秒请求一次新数据
+        });
+
+        function fetchData() { // 定义请求折线数据函数
+            $.ajax({ // 配置ajax对象，发起ajax请求
+                type: "GET",
+                url: "/show/line_tag/", // 配置请求地址
+                dataType: "json",
+                success: function(result) {
+                    var options = result.data; // 获取请求的折线数据
+                    chart.setOption(options); // 将数据配置给pyecharts对象
+                }
+            });
+        }
+    </script>
+</body>
+</html>
